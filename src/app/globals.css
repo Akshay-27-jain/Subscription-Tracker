@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #030712;
+  --bg-card: #09090B;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border-subtle: #18181B;
+  --header-bg: rgba(3, 7, 18, 0.95);
+}
+
+/* DARK OBSIDIAN THEME */
+html, body, .dark {
+  --bg-main: #030712;
+  --bg-card: #09090B;
+  --text-main: #F8FAFC;
+  --text-muted: #94A3B8;
+  --border-subtle: #18181B;
+  --header-bg: rgba(3, 7, 18, 0.95);
+  background-color: #030712 !important;
+  color: #F8FAFC !important;
+}
+
+html.light, body.light {
+  background-color: #030712 !important;
+  color: #F8FAFC !important;
+}
+
+html, body {
+  font-family: 'Inter', sans-serif;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
+  background-color: #030712 !important;
+  color: #F8FAFC !important;
+}
+
+/* Theme Adaptive Utility Classes */
+.bg-app-bg {
+  background-color: var(--bg-main) !important;
+}
+
+.bg-app-card {
+  background-color: var(--bg-card) !important;
+}
+
+.text-app-main {
+  color: var(--text-main) !important;
+}
+
+.text-app-muted {
+  color: var(--text-muted) !important;
+}
+
+.border-app-border {
+  border-color: var(--border-subtle) !important;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.dark ::-webkit-scrollbar-track {
+  background: #050505;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: #18181B;
+  border-radius: 9999px;
+}
+.light ::-webkit-scrollbar-track {
+  background: #F8FAFC;
+}
+.light ::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+/* Typography Utility Classes */
+.heading-font {
+  font-family: 'Space Grotesk', sans-serif;
+}
+.poppins-font {
+  font-family: 'Poppins', sans-serif;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* Animations */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-8px); }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.35s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+/* Glow shadow utility */
+.shadow-glow {
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.35);
+}
+
+/* Premium glass card */
+.glass-card {
+  background: rgba(9, 9, 11, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(39, 39, 42, 0.8);
+}

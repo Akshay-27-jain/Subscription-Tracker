@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id               String         @id @default(uuid())
+  email            String         @unique
+  name             String?
+  avatarUrl        String?
+  currency         String         @default("USD")
+  monthlyBudget    Float          @default(1500.0)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  subscriptions    Subscription[]
+  categories       Category[]
+  paymentMethods   PaymentMethod[]
+  auditLogs        AuditLog[]
+}
+
+model Subscription {
+  id                 String             @id @default(uuid())
+  name               String
+  description        String?
+  amount             Float
+  currency           String             @default("USD")
+  billingCycle       String             // MONTHLY, YEARLY, WEEKLY, QUARTERLY
+  startDate          DateTime
+  nextPaymentDate    DateTime
+  trialEndDate       DateTime?
+  status             String             @default("ACTIVE") // ACTIVE, PAUSED, CANCELLED, ARCHIVED
+  autoRenew          Boolean            @default(true)
+  logoUrl            String?
+  websiteUrl         String?
+  notes              String?
+  tags               String?            // Comma separated tags
+  categoryId         String
+  category           Category           @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  paymentMethodId    String?
+  paymentMethod      PaymentMethod?     @relation(fields: [paymentMethodId], references: [id], onDelete: SetNull)
+  userId             String
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  reminders          Reminder[]
+  aiRecommendations  AIRecommendation[]
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  deletedAt          DateTime?
+}
+
+model Category {
+  id            String         @id @default(uuid())
+  name          String
+  color         String         @default("#8EA9DC")
+  icon          String         @default("Grid")
+  budgetLimit   Float?
+  userId        String
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscriptions Subscription[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model PaymentMethod {
+  id            String         @id @default(uuid())
+  name          String
+  type          String         @default("CREDIT_CARD") // CREDIT_CARD, DEBIT_CARD, PAYPAL, BANK, CRYPTO
+  last4         String?
+  provider      String?
+  isDefault     Boolean        @default(false)
+  userId        String
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subscriptions Subscription[]
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model Reminder {
+  id             String       @id @default(uuid())
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  daysBefore     Int          // 30, 15, 7, 3, 1, 0
+  notifyEmail    Boolean      @default(true)
+  notifyInApp    Boolean      @default(true)
+  isSent         Boolean      @default(false)
+  scheduledDate  DateTime
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model AIRecommendation {
+  id             String       @id @default(uuid())
+  subscriptionId String
+  subscription   Subscription @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  type           String       // CANCEL_UNUSED, SWITCH_ANNUAL, CHEAPER_ALT, TRIAL_EXPIRING
+  title          String
+  description    String
+  potentialSavings Float
+  confidenceScore Int          // 0 - 100
+  status         String       @default("PENDING") // PENDING, APPLIED, DISMISSED
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  action    String
+  entity    String
+  entityId  String?
+  details   String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+}
