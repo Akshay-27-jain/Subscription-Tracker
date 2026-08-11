@@ -29,7 +29,6 @@ node_modules/
 # Security & Secrets (STRICT)
 .env
 .env.*
-!.env.example
 *.pem
 *.key
 *.p12
